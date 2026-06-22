@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dani Fit">
+<meta name="theme-color" content="#E8A4C0">
+<link rel="apple-touch-icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="%23E8A4C0"/><text x="90" y="115" font-size="90" text-anchor="middle" font-family="-apple-system,sans-serif" fill="white">D</text></svg>'>
+<title>Dani — Pregnancy & Postpartum Fitness</title>
+<style>
+/* ---- Base + theme variables ---- */
+:root{
+  --bg:#FDF5F8; --card:#FFFFFF; --text:#2A2A2A; --muted:#7A7A7A;
+  --accent:#C4537A; --accent-soft:#E8A4C0; --accent-bg:#FCE4EC;
+  --border:#F0D5DE; --shadow:0 2px 8px rgba(196,83,122,.08);
+  --ok:#4A9B5C; --warn:#E8973A; --bad:#D44A4A;
+  --tap:44px; --r:14px;
+}
+/* Phase 1 + 2 = pink (pre-partum) */
+body.theme-p1, body.theme-p2{
+  --bg:#FDF5F8; --card:#FFFFFF; --accent:#C4537A; --accent-soft:#E8A4C0; --accent-bg:#FCE4EC; --border:#F0D5DE; --shadow:0 2px 8px rgba(196,83,122,.08);
+}
+body.theme-p2{ --accent:#A8456A; --accent-soft:#D998B0; --accent-bg:#F8DCE6; }
+/* Phase 3A/B = traffic light, set per-day */
+body.theme-p3-red{ --bg:#FFF1F1; --card:#FFFFFF; --accent:#B23A3A; --accent-soft:#E89292; --accent-bg:#FFE0E0; --border:#F5C9C9; --shadow:0 2px 8px rgba(178,58,58,.10); }
+body.theme-p3-amber{ --bg:#FFF7EC; --card:#FFFFFF; --accent:#C97A1A; --accent-soft:#F2B96A; --accent-bg:#FFE8C7; --border:#F5D8A8; --shadow:0 2px 8px rgba(201,122,26,.10); }
+body.theme-p3-green{ --bg:#F1FAF1; --card:#FFFFFF; --accent:#3F8A4F; --accent-soft:#86C792; --accent-bg:#D8F0D8; --border:#BCE0BF; --shadow:0 2px 8px rgba(63,138,79,.10); }
+/* Phase 3C = sunset (weeks 6-12) */
+body.theme-p3c{
+  --bg:linear-gradient(180deg,#FFE5D0 0%,#FFD0C0 35%,#F5BCC8 70%,#E0A9CC 100%);
+  --card:#FFFFFF; --accent:#C66A50; --accent-soft:#F2A88B; --accent-bg:#FFE0D0; --border:#F5C8B0; --shadow:0 2px 10px rgba(198,106,80,.12);
+}
+/* Phase 3D = baby blue (weeks 12+) */
+body.theme-p3d{
+  --bg:#EAF4FB; --card:#FFFFFF; --accent:#3F7FAE; --accent-soft:#8FB8D6; --accent-bg:#D6EAF7; --border:#BCD5E8; --shadow:0 2px 8px rgba(63,127,174,.10);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  background:var(--bg); color:var(--text); font-size:16px; line-height:1.45;
+  padding-bottom:88px;
+  min-height:100vh;
+}
+body.theme-p3c{ background:var(--bg); }
+.wrap{max-width:560px; margin:0 auto; padding:16px 14px 0}
+
+h1,h2,h3{margin:0; font-weight:600}
+h1{font-size:22px}
+h2{font-size:18px}
+h3{font-size:15px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+p{margin:6px 0}
+.muted{color:var(--muted); font-size:13px}
+.small{font-size:13px}
+
+/* ---- Header ---- */
+.hdr{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+.hdr-l h1{color:var(--accent)}
+.hdr-l .sub{color:var(--muted); font-size:13px; margin-top:2px}
+.badge{display:inline-block; background:var(--accent-bg); color:var(--accent); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.02em}
+.warn-btn{
+  background:#FFE9E9; color:#B22; border:1.5px solid #F2B8B8; border-radius:12px;
+  padding:8px 12px; font-weight:600; font-size:13px; min-height:var(--tap); display:flex; align-items:center; gap:6px;
+}
+.warn-btn:active{background:#FFD7D7}
+
+/* ---- Cards ---- */
+.card{
+  background:var(--card); border-radius:var(--r); border:1px solid var(--border);
+  box-shadow:var(--shadow); padding:14px; margin-bottom:12px;
+}
+.card.session{padding:12px 14px}
+.card-hdr{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px}
+.card-hdr h2{flex:1}
+.pill{font-size:11px; background:var(--accent-bg); color:var(--accent); padding:3px 8px; border-radius:999px; font-weight:600; white-space:nowrap}
+.pill.ok{background:#E2F3E5; color:var(--ok)}
+.pill.amber{background:#FFEFD6; color:var(--warn)}
+.pill.red{background:#FFE0E0; color:var(--bad)}
+
+/* ---- Exercise rows ---- */
+.exr{
+  display:flex; align-items:flex-start; gap:10px; padding:10px 4px; border-bottom:1px solid var(--border); min-height:var(--tap);
+}
+.exr:last-child{border-bottom:none}
+.exr label{flex:1; display:flex; align-items:flex-start; gap:10px; cursor:pointer; min-height:var(--tap)}
+.exr input[type=checkbox]{
+  appearance:none; -webkit-appearance:none;
+  width:26px; height:26px; min-width:26px; border:2px solid var(--accent-soft); border-radius:7px;
+  background:white; margin-top:2px; position:relative; flex-shrink:0;
+}
+.exr input[type=checkbox]:checked{background:var(--accent); border-color:var(--accent)}
+.exr input[type=checkbox]:checked::after{
+  content:""; position:absolute; left:7px; top:2px; width:6px; height:13px;
+  border:solid white; border-width:0 3px 3px 0; transform:rotate(45deg);
+}
+.exr .ex-name{font-weight:500; line-height:1.35}
+.exr .ex-detail{display:block; color:var(--muted); font-size:13px; margin-top:1px}
+.exr.done .ex-name{text-decoration:line-through; color:var(--muted)}
+
+/* ---- Quick log ---- */
+.log-row{display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border); min-height:var(--tap)}
+.log-row:last-child{border-bottom:none}
+.log-row label{flex:1; font-weight:500}
+.log-row input[type=number], .log-row input[type=text], .log-row textarea, .log-row select{
+  border:1.5px solid var(--border); border-radius:10px; padding:9px 10px; font-size:16px;
+  background:white; font-family:inherit; color:var(--text); min-height:var(--tap);
+  width:110px; text-align:right;
+}
+.log-row textarea{width:100%; text-align:left; min-height:60px; margin-top:6px; resize:vertical}
+.log-row.full{display:block}
+.log-row.full label{display:block; margin-bottom:4px}
+
+.tog{
+  display:flex; gap:6px; flex-wrap:wrap;
+}
+.tog button{
+  border:1.5px solid var(--border); background:white; padding:8px 12px; border-radius:999px;
+  font-size:14px; font-family:inherit; color:var(--text); min-height:36px; min-width:36px;
+}
+.tog button.on{background:var(--accent); color:white; border-color:var(--accent)}
+
+.chk-row{display:flex; align-items:center; gap:10px; padding:8px 0; min-height:var(--tap)}
+.chk-row input[type=checkbox]{
+  appearance:none; -webkit-appearance:none;
+  width:24px; height:24px; min-width:24px; border:2px solid var(--accent-soft); border-radius:7px;
+  background:white; position:relative; flex-shrink:0;
+}
+.chk-row input[type=checkbox]:checked{background:var(--accent); border-color:var(--accent)}
+.chk-row input[type=checkbox]:checked::after{
+  content:""; position:absolute; left:6px; top:1px; width:6px; height:12px;
+  border:solid white; border-width:0 3px 3px 0; transform:rotate(45deg);
+}
+.chk-row label{flex:1}
+
+/* ---- Buttons ---- */
+button.primary{
+  background:var(--accent); color:white; border:none; border-radius:12px; padding:14px;
+  font-size:16px; font-weight:600; font-family:inherit; width:100%; min-height:54px;
+}
+button.primary:active{filter:brightness(.92)}
+button.primary.done{background:var(--ok)}
+button.secondary{
+  background:white; color:var(--accent); border:1.5px solid var(--accent-soft); border-radius:12px; padding:12px;
+  font-size:15px; font-weight:600; font-family:inherit; width:100%; min-height:var(--tap);
+}
+button.ghost{
+  background:transparent; color:var(--muted); border:1px dashed var(--border); border-radius:10px; padding:10px;
+  font-size:14px; font-family:inherit; width:100%; min-height:var(--tap);
+}
+
+/* ---- Bottom nav ---- */
+nav.bot{
+  position:fixed; bottom:0; left:0; right:0; background:var(--card);
+  border-top:1px solid var(--border); display:flex; padding:8px 0 calc(8px + env(safe-area-inset-bottom));
+  z-index:10;
+}
+nav.bot button{
+  flex:1; background:none; border:none; padding:8px; font-family:inherit; color:var(--muted);
+  font-size:12px; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:var(--tap);
+}
+nav.bot button.on{color:var(--accent); font-weight:600}
+nav.bot .ico{font-size:22px; line-height:1}
+
+/* ---- Modal ---- */
+.modal-bg{
+  position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:20;
+  display:none; align-items:flex-end; justify-content:center;
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--card); border-radius:18px 18px 0 0; width:100%; max-width:560px;
+  max-height:92vh; overflow-y:auto; padding:18px 16px 28px;
+}
+.modal h2{margin-bottom:10px}
+.modal .close{
+  position:sticky; top:0; float:right; background:none; border:none; font-size:24px;
+  color:var(--muted); padding:4px 8px; min-height:var(--tap); min-width:var(--tap);
+}
+
+/* ---- History ---- */
+.hist-day{
+  background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px;
+}
+.hist-day .d-hdr{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.hist-day .d-meta{color:var(--muted); font-size:13px; margin-top:2px}
+.adh-bar{height:8px; background:var(--border); border-radius:6px; overflow:hidden; margin:8px 0 4px}
+.adh-bar > div{height:100%; background:var(--accent)}
+
+/* ---- Misc ---- */
+.flag{
+  background:#FFF4F4; border:1px solid #F0C8C8; color:#923; border-radius:12px; padding:10px 12px; font-size:14px; margin-bottom:12px;
+}
+.flag b{color:#B22}
+.info{
+  background:var(--accent-bg); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:14px; margin-bottom:12px;
+}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+hr{border:none; border-top:1px solid var(--border); margin:14px 0}
+a{color:var(--accent)}
+.src{font-size:12px; color:var(--muted); line-height:1.5}
+.src ul{padding-left:18px; margin:4px 0}
+
+/* iOS PWA safe area top */
+@supports(padding:max(0px)){
+  .wrap{padding-top:max(16px, env(safe-area-inset-top))}
+}
+</style>
+</head>
+<body class="theme-p1">
+
+<div class="wrap">
+  <div id="view-root"></div>
+</div>
+
+<nav class="bot">
+  <button data-view="today" class="on"><span class="ico">●</span>Today</button>
+  <button data-view="history"><span class="ico">≡</span>History</button>
+  <button data-view="screen"><span class="ico">✓</span>Self-screen</button>
+  <button data-view="settings"><span class="ico">⚙</span>Settings</button>
+</nav>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+'use strict';
+
+/* =====================================================================
+   DANI — Pregnancy & Postpartum Fitness Tracker
+   Single-file PWA. localStorage only. Mobile-first.
+   ===================================================================== */
+
+const STORAGE_KEY = 'dani-fitness-v1';
+const ISO = d => new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const today = () => ISO(new Date());
+const parseISO = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const daysBetween = (a,b) => Math.floor((parseISO(b)-parseISO(a))/86400000);
+const addDays = (s,n) => { const d=parseISO(s); d.setDate(d.getDate()+n); return ISO(d); };
+const fmtDate = s => {
+  const d=parseISO(s);
+  return d.toLocaleDateString('en-GB',{weekday:'long', day:'numeric', month:'short'});
+};
+const fmtShort = s => {
+  const d=parseISO(s);
+  return d.toLocaleDateString('en-GB',{day:'2-digit', month:'short'});
+};
+
+/* ---------- State ---------- */
+const State = {
+  data: null,
+  load(){
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      try{ this.data = JSON.parse(raw); }
+      catch(e){ this.data = this.defaults(); }
+    } else {
+      this.data = this.defaults();
+    }
+    this.migrate();
+  },
+  defaults(){
+    return {
+      v: 1,
+      profile: {
+        name: 'Dani',
+        dueDate: '2026-08-28',
+        birthDate: null,
+        birthMode: 'vaginal',
+        gpClearedDate: null,
+        loadTestPassedDate: null,
+        breastfeeding: true,
+        bfPlannedEndDate: null
+      },
+      log: {},
+      drScreens: [],
+      pfScreens: [],
+      loadTests: []
+    };
+  },
+  migrate(){
+    if(!this.data.v) this.data.v = 1;
+    if(!this.data.log) this.data.log = {};
+    if(!this.data.drScreens) this.data.drScreens = [];
+    if(!this.data.pfScreens) this.data.pfScreens = [];
+    if(!this.data.loadTests) this.data.loadTests = [];
+  },
+  save(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
+  },
+  entry(date){
+    if(!this.data.log[date]){
+      this.data.log[date] = {
+        done: {},
+        dayComplete: false,
+        rpe: null, fatigue: null, sleep: null, hydration: null, weight: null,
+        symptoms: {
+          pelvicPain:false, backPain:false, swelling:false, headache:false,
+          braxtonHicks:0, fetalMovementOK:null,
+          bleeding:null, leakage:false, heaviness:false, urgency:false, mood:null
+        },
+        notes:''
+      };
+    }
+    return this.data.log[date];
+  }
+};
+
+/* ---------- Phase computation ---------- */
+function computePhase(date){
+  const p = State.data.profile;
+  if(p.birthDate){
+    const days = daysBetween(p.birthDate, date);
+    if(days < 0){
+      // future-dated entry before birth — fall back to taper
+      return { phase:'P2', weeks: weeksPregnantAt(date), label:'Taper (Phase 2)' };
+    }
+    if(days <= 14)  return { phase:'P3A', daysPP:days, weeksPP:days/7, label:'Postpartum Rest (Block A)' };
+    if(days <= 42)  return { phase:'P3B', daysPP:days, weeksPP:days/7, label:'Reactivation (Block B)' };
+    if(days <= 84){
+      if(!p.gpClearedDate)
+        return { phase:'P3B-hold', daysPP:days, weeksPP:days/7, label:'Holding — needs GP clearance' };
+      return { phase:'P3C', daysPP:days, weeksPP:days/7, label:'GP-cleared return (Block C) · Sunset' };
+    }
+    if(!p.loadTestPassedDate)
+      return { phase:'P3C-hold', daysPP:days, weeksPP:days/7, label:'Holding — needs load-test pass' };
+    return { phase:'P3D', daysPP:days, weeksPP:days/7, label:'Run + CrossFit return (Block D)' };
+  } else {
+    const wk = weeksPregnantAt(date);
+    if(wk < 36) return { phase:'P1', weeks:wk, label:'Maintain (Phase 1)' };
+    return { phase:'P2', weeks:wk, label:'Taper (Phase 2)' };
+  }
+}
+function weeksPregnantAt(date){
+  const dd = State.data.profile.dueDate;
+  const daysToDue = daysBetween(date, dd);
+  return 40 - (daysToDue/7);
+}
+
+/* ---------- Body theme ---------- */
+function applyTheme(phaseInfo, dayEnergy){
+  document.body.className = '';
+  const cls = ['theme'];
+  switch(phaseInfo.phase){
+    case 'P1':       document.body.classList.add('theme-p1'); break;
+    case 'P2':       document.body.classList.add('theme-p2'); break;
+    case 'P3A':
+    case 'P3B':
+    case 'P3B-hold':
+      // traffic light by exercise level
+      if(dayEnergy === 'rest')  document.body.classList.add('theme-p3-red');
+      else if(dayEnergy === 'amber') document.body.classList.add('theme-p3-amber');
+      else document.body.classList.add('theme-p3-green');
+      break;
+    case 'P3C':
+    case 'P3C-hold': document.body.classList.add('theme-p3c'); break;
+    case 'P3D':      document.body.classList.add('theme-p3d'); break;
+    default:         document.body.classList.add('theme-p1');
+  }
+}
+
+/* =====================================================================
+   PROGRAM — exercises by session
+   ===================================================================== */
+const SESSIONS = {
+  /* ---- PHASE 1: MAINTAIN ---- */
+  p1_lower_a: { title:'Lower Body A', tag:'Gym · 30 min', dur:30, energy:'green',
+    note:'Exhale on exertion ("blow before you go"). Stop at any coning. RPE 11-13.',
+    ex:[
+      ['wu','Warm-up — cat-cow + banded clams + glute bridges on bench','5 min'],
+      ['gs','Goblet squat','3 × 10 · RPE 12 · neutral pelvis, no butt wink'],
+      ['rdl','DB Romanian deadlift','3 × 10 · RPE 12'],
+      ['ss','DB split squat','2 × 8 each leg (short ROM if any SI niggle)'],
+      ['lw','Banded lateral walks','2 × 12 each direction'],
+      ['cr','Standing calf raises','2 × 15'],
+      ['cd','Diaphragmatic breath cool-down','2 min']
+    ]},
+  p1_lower_b: { title:'Lower Body B', tag:'Gym · 30 min', dur:30, energy:'green',
+    note:'Pelvic floor "knack" — gentle lift on exhale before every lift.',
+    ex:[
+      ['wu','Warm-up — hip openers + glute bridges','5 min'],
+      ['bsq','Box squat','3 × 8 · RPE 12'],
+      ['sd','KB suitcase deadlift','3 × 8 each side · RPE 12'],
+      ['su','Step-ups','2 × 8 each'],
+      ['cw','Banded crab walks','2 × 10 each direction'],
+      ['pf','Pelvic floor knack drills','3 × 5'],
+      ['cd','Breath cool-down','2 min']
+    ]},
+  p1_upper_a: { title:'Upper Body A', tag:'Gym · 30 min', dur:30, energy:'green',
+    note:'No flat-bench supine work. Incline ≥30°. RPE 11-13.',
+    ex:[
+      ['wu','Warm-up — band pull-aparts + scap CARs','5 min'],
+      ['ip','Incline DB press','3 × 10 · RPE 12'],
+      ['cr','Chest-supported DB row','3 × 10'],
+      ['lm','Landmine press (or standing OHP, light)','2 × 8 each'],
+      ['lp','Lat pulldown (or assisted pull-up)','2 × 8'],
+      ['fp','Face pulls','2 × 12'],
+      ['bc','Standing biceps curl','2 × 10']
+    ]},
+  p1_upper_b: { title:'Upper Body B', tag:'Gym · 30 min', dur:30, energy:'green',
+    note:'Watch ribcage on overhead — keep ribs stacked, no flaring.',
+    ex:[
+      ['wu','Warm-up — cat-cow + thread the needle','5 min'],
+      ['sp','Seated DB shoulder press','3 × 8 · RPE 12'],
+      ['rw','Single-arm DB row','3 × 8 each'],
+      ['pu','Incline / wall push-ups','2 × AMRAP — stop at coning'],
+      ['st','Cable straight-arm pulldown','2 × 12'],
+      ['tp','Triceps pushdown','2 × 12'],
+      ['ba','Band pull-aparts','2 × 15']
+    ]},
+  p1_cardio: { title:'Walk/Jog 5k', tag:'Outdoor · 35-45 min', dur:40, energy:'amber',
+    note:'Talk test must pass throughout. Drop jogs entirely on any tired/hot/heavy day.',
+    ex:[
+      ['wu','Easy walk warm-up','5 min'],
+      ['iv','5 × (1 min slow jog / 4 min walk) — drop jogs by feel','25 min'],
+      ['cd','Cool-down walk','5 min'],
+      ['hy','Hydrate before, during, after','min 500 ml']
+    ]},
+  p1_bp: { title:'Birth Prep + Mobility', tag:'Home · 20 min', dur:20, energy:'amber',
+    note:'Focus on hip opening and breath. Build endurance in the deep squat.',
+    ex:[
+      ['sq','Supported deep squat hold (wall / birth ball)','3 × 60-90 s'],
+      ['hp','90/90 hip mobility','2 × 8 each side'],
+      ['cc','Cat-cow','10 reps'],
+      ['tn','Thread the needle','8 each side'],
+      ['ch','Child\'s pose, wide knees','1 min hold'],
+      ['db','Diaphragmatic breathing','5 min'],
+      ['pf','Pelvic floor knack drills','10 reps']
+    ]},
+  p1_walk_long: { title:'Long Walk', tag:'Outdoor · 45-60 min', dur:55, energy:'amber',
+    note:'Conversational pace with Sam. Hydrate. Sit/rest as needed.',
+    ex:[
+      ['w','Conversational walk','45-60 min'],
+      ['hy','Hydrate, snack if needed','—']
+    ]},
+  p1_rest: { title:'Rest Day', tag:'Non-negotiable', dur:0, energy:'rest',
+    note:'Rest is the work. Optional: gentle stretching, breath work if wanted.',
+    ex:[
+      ['r','Full rest — sleep priority','—']
+    ]},
+
+  /* ---- PHASE 2: TAPER ---- */
+  p2_full: { title:'Light Full-Body', tag:'Gym · 20 min', dur:20, energy:'green',
+    note:'Machines preferred. Loads down ~20% from P1. RPE 10-12.',
+    ex:[
+      ['wu','Cat-cow + breath warm-up','5 min'],
+      ['sq','Box squat','2 × 8 · RPE 10-11'],
+      ['rw','Seated cable row','2 × 10'],
+      ['ip','Incline DB press (light)','2 × 8'],
+      ['gb','Glute bridge on bench','2 × 10'],
+      ['cr','Standing calf raise','2 × 12'],
+      ['pf','Pelvic floor knack','2 × 10'],
+      ['cd','Breath cool-down','3 min']
+    ]},
+  p2_walk: { title:'Walk', tag:'Outdoor · 30-45 min', dur:35, energy:'amber',
+    note:'Conversational pace. Hydrate. Skip if fatigue ≥4/5.',
+    ex:[
+      ['w','Easy walk','30-45 min'],
+      ['hy','Hydrate, break as needed','—']
+    ]},
+  p2_bp: { title:'Birth Prep + Mobility', tag:'Home · 25 min', dur:25, energy:'amber',
+    note:'Emphasis ramps. From week 35: optional perineal massage.',
+    ex:[
+      ['sq','Supported deep squat hold','3 × 90-180 s'],
+      ['pt','Pelvic tilts on ball','2 × 12'],
+      ['cc','Cat-cow','10 reps'],
+      ['hc','Hip CARs','5 each direction each side'],
+      ['pm','Perineal massage (from week 35, optional)','5 min'],
+      ['db','Diaphragmatic breath + blow-before-you-go practice','5 min'],
+      ['pf','Pelvic floor knack','15 reps']
+    ]},
+  p2_flex: { title:'Walk or Rest', tag:'Intuitive · 0-30 min', dur:20, energy:'amber',
+    note:'Default to 30 min walk. Take a full rest day if fatigue ≥4 or sleep <6h.',
+    ex:[
+      ['w','Easy walk (or rest if tired)','30 min']
+    ]},
+  p2_rest: { title:'Rest Day', tag:'Non-negotiable', dur:0, energy:'rest',
+    note:'Sleep is the work. Hydrate, eat well.',
+    ex:[
+      ['r','Full rest','—']
+    ]},
+
+  /* ---- PHASE 3A: REST (Day 0-14) ---- */
+  p3a_d0: { title:'Postpartum Day 0-3 — Rest', tag:'Hospital / Home', dur:0, energy:'rest',
+    note:'Recovery starts now. No formal exercise. Sleep when baby sleeps.',
+    ex:[
+      ['sl','Sleep priority','—'],
+      ['hy','Hydrate constantly (esp. if breastfeeding)','min 2.5-3 L'],
+      ['db','Diaphragmatic breath — 5-10 slow breaths','3 × per day'],
+      ['ac','Ankle circles + foot pumps in bed (DVT prevention)','10 each, hourly when awake'],
+      ['pf','Pelvic floor: awareness only — no squeezing yet','—']
+    ]},
+  p3a_d4: { title:'Postpartum Day 4-14 — Gentle Walks', tag:'Home · 5-15 min', dur:10, energy:'amber',
+    note:'Build by 1-2 min per day as comfortable. Stop at any heaviness, dragging, or bleeding increase.',
+    ex:[
+      ['w','Gentle walk (start 5 min, build to 15 min by Day 14)','5-15 min'],
+      ['db','Diaphragmatic breathing','5 min, 2-3 × per day'],
+      ['cb','Connection breath — gentle TVA on exhale','10 slow reps'],
+      ['pf','Pelvic floor — gentle awareness contractions','5 light squeezes'],
+      ['pr','Posture reset — shoulder rolls, gentle cat-cow','8 reps']
+    ]},
+
+  /* ---- PHASE 3B: REACTIVATION (Day 14-42) ---- */
+  p3b_daily: { title:'Daily Walk + Pelvic Floor', tag:'Home · 20-30 min', dur:25, energy:'amber',
+    note:'Walk distance builds 15 → 30 min by Week 6. PF: 10 quick + 10 long, 3× per day.',
+    ex:[
+      ['w','Walk — conversational pace','15-30 min'],
+      ['pf1','PF: 10 quick contractions (morning)','—'],
+      ['pf2','PF: 10 long holds, 3 sec each (midday)','—'],
+      ['pf3','PF: 10 quick + 10 long (evening)','—'],
+      ['ps','Posture stretch — doorway pec + scap squeezes','1 min']
+    ]},
+  p3b_strength: { title:'Light Reactivation Strength', tag:'Home · 20 min', dur:20, energy:'green',
+    note:'3× per week. Watch for any doming on bird-dog or dead-bug — regress if seen.',
+    ex:[
+      ['wu','Cat-cow + breath warm-up','3 min'],
+      ['gb','Glute bridges','2 × 12'],
+      ['ws','Wall sit','2 × 30-45 s'],
+      ['wp','Wall push-up','2 × 10'],
+      ['bd','Bird-dog','2 × 8 each'],
+      ['cl','Side-lying clams','2 × 12 each'],
+      ['sl','Standing single-leg balance','2 × 30 s each'],
+      ['cb','Connection breath cool-down','2 min']
+    ]},
+  p3b_rest: { title:'Rest / Recovery Day', tag:'Walk-only', dur:15, energy:'rest',
+    note:'Only the daily walk + PF reps. Listen to your body. Bleeding flare = full rest.',
+    ex:[
+      ['w','Easy walk','15-20 min'],
+      ['pf','PF reps as scheduled','—']
+    ]},
+
+  /* ---- PHASE 3C: GP-CLEARED RETURN (Week 6-12) ---- */
+  p3c_strength: { title:'Strength — Bodyweight → Light DB', tag:'Home/Gym · 30 min', dur:30, energy:'green',
+    note:'2-3 × per week. Loads start light, add slowly. Pelvic floor lift on exhale every rep.',
+    ex:[
+      ['wu','Cat-cow + glute activation warm-up','5 min'],
+      ['gs','Goblet squat (light DB)','2 × 10'],
+      ['rdl','DB Romanian deadlift (light)','2 × 10'],
+      ['rw','Single-arm DB row','2 × 10 each'],
+      ['ip','Incline DB press','2 × 10'],
+      ['sp','Side plank from knees','2 × 20-30 s each'],
+      ['bd','Bird-dog','2 × 8 each'],
+      ['pf','Pelvic floor knack','2 × 10']
+    ]},
+  p3c_cardio: { title:'Cardio — Walk / Bike / Pool', tag:'30-40 min', dur:35, energy:'amber',
+    note:'Brisk walk, stationary bike, or pool walking (once lochia stopped). Still NO running.',
+    ex:[
+      ['c','Choose: brisk walk / bike / pool walk','30-40 min'],
+      ['t','Talk test passes throughout','—']
+    ]},
+  p3c_mobility: { title:'Mobility + Pelvic Floor', tag:'Home · 15 min', dur:15, energy:'amber',
+    note:'Counter the feeding hunch. Daily PF reps continue.',
+    ex:[
+      ['cc','Cat-cow','10 reps'],
+      ['tn','Thread the needle','8 each side'],
+      ['dp','Doorway pec stretch','30 s each side × 2'],
+      ['hp','90/90 hip','2 × 8 each side'],
+      ['pf','PF: 10 quick + 10 long, 3 × today','—']
+    ]},
+  p3c_rest: { title:'Rest Day', tag:'Walk-only', dur:0, energy:'rest',
+    note:'Sleep recovery. Optional easy walk.',
+    ex:[
+      ['r','Full rest or 20 min easy walk','—']
+    ]},
+
+  /* ---- PHASE 3D: RUN + CROSSFIT RETURN (Week 12+) ---- */
+  p3d_strength: { title:'Strength — Compound Lifts', tag:'Gym · 40 min', dur:40, energy:'green',
+    note:'3 × per week. Gradual load progression. CrossFit bodyweight WODs OK from now.',
+    ex:[
+      ['wu','Warm-up — banded glute activation + scap CARs','5 min'],
+      ['sq','Back / front / goblet squat','3 × 8 · RPE 11-13'],
+      ['hg','Romanian deadlift','3 × 8 · RPE 11-13'],
+      ['pr','Press (DB or barbell, no overhead until week 14+)','3 × 8'],
+      ['rw','Row (DB or cable)','3 × 10'],
+      ['cr','Core — side plank or Pallof press','2 × 30 s'],
+      ['cd','Breath cool-down','2 min']
+    ]},
+  p3d_run: { title:'Run Return (week-graded)', tag:'Outdoor · 30 min', dur:30, energy:'green',
+    note:'Stop on ANY leakage / heaviness / pain. Goom & Donnelly run/walk protocol.',
+    ex:[
+      ['wu','Easy walk warm-up','5 min'],
+      ['rw','Run/walk intervals (see week below)','20 min'],
+      ['cd','Cool-down walk + light stretch','5 min']
+    ]},
+  p3d_active: { title:'Active Recovery', tag:'Walk / Easy bike · 30 min', dur:30, energy:'amber',
+    note:'Conversational pace. CrossFit bodyweight EMOM OK if feeling strong.',
+    ex:[
+      ['w','Walk or easy cycle','30 min'],
+      ['pf','PF maintenance reps','—']
+    ]},
+  p3d_rest: { title:'Rest Day', tag:'Full rest', dur:0, energy:'rest',
+    note:'Recovery for tissue & sleep.',
+    ex:[
+      ['r','Full rest','—']
+    ]}
+};
+
+/* ---------- Weekly templates ---------- */
+function getDaySessions(date){
+  const info = computePhase(date);
+  const dow = parseISO(date).getDay(); // 0 Sun ... 6 Sat
+  const weekIdx = isoWeekIndex(date); // for rotating A/B
+
+  switch(info.phase){
+    case 'P1': {
+      // Mon Lower / Tue Cardio / Wed Upper / Thu BirthPrep / Fri Lower-or-Upper rotate / Sat LongWalk / Sun Rest
+      switch(dow){
+        case 1: return [SESSIONS.p1_lower_a]; // Mon
+        case 2: return [SESSIONS.p1_cardio];
+        case 3: return [SESSIONS.p1_upper_a];
+        case 4: return [SESSIONS.p1_bp];
+        case 5: return [ (weekIdx%2===0) ? SESSIONS.p1_lower_b : SESSIONS.p1_upper_b ];
+        case 6: return [SESSIONS.p1_walk_long];
+        case 0: default: return [SESSIONS.p1_rest];
+      }
+    }
+    case 'P2': {
+      switch(dow){
+        case 1: return [SESSIONS.p2_full];
+        case 2: return [SESSIONS.p2_walk];
+        case 3: return [SESSIONS.p2_bp];
+        case 4: return [SESSIONS.p2_flex];
+        case 5: return [ (weekIdx%2===0) ? SESSIONS.p2_full : SESSIONS.p2_bp ];
+        case 6: return [SESSIONS.p2_walk];
+        case 0: default: return [SESSIONS.p2_rest];
+      }
+    }
+    case 'P3A': {
+      return info.daysPP <= 3 ? [SESSIONS.p3a_d0] : [SESSIONS.p3a_d4];
+    }
+    case 'P3B':
+    case 'P3B-hold': {
+      // Daily walk+PF, plus light strength on Mon/Wed/Fri (3×/week)
+      const isStrengthDay = (dow===1 || dow===3 || dow===5);
+      if(isStrengthDay) return [SESSIONS.p3b_daily, SESSIONS.p3b_strength];
+      if(dow===0) return [SESSIONS.p3b_rest];
+      return [SESSIONS.p3b_daily];
+    }
+    case 'P3C':
+    case 'P3C-hold': {
+      // Mon Strength / Tue Cardio / Wed Mobility / Thu Strength / Fri Cardio / Sat Mobility / Sun Rest
+      switch(dow){
+        case 1: return [SESSIONS.p3c_strength];
+        case 2: return [SESSIONS.p3c_cardio];
+        case 3: return [SESSIONS.p3c_mobility];
+        case 4: return [SESSIONS.p3c_strength];
+        case 5: return [SESSIONS.p3c_cardio];
+        case 6: return [SESSIONS.p3c_mobility];
+        case 0: default: return [SESSIONS.p3c_rest];
+      }
+    }
+    case 'P3D': {
+      // Mon Strength / Tue Run / Wed Active / Thu Strength / Fri Run / Sat Strength or Active / Sun Rest
+      switch(dow){
+        case 1: return [SESSIONS.p3d_strength];
+        case 2: return [SESSIONS.p3d_run];
+        case 3: return [SESSIONS.p3d_active];
+        case 4: return [SESSIONS.p3d_strength];
+        case 5: return [SESSIONS.p3d_run];
+        case 6: return [(weekIdx%2===0) ? SESSIONS.p3d_strength : SESSIONS.p3d_active];
+        case 0: default: return [SESSIONS.p3d_rest];
+      }
+    }
+  }
+}
+
+function isoWeekIndex(date){
+  // Index since dueDate or birthDate, used for A/B rotation
+  const ref = State.data.profile.birthDate || State.data.profile.dueDate;
+  return Math.floor(daysBetween(ref, date) / 7);
+}
+
+/* Run protocol week guidance (Block D) */
+function runProtocolText(daysPP){
+  const wkPP = Math.floor(daysPP/7);
+  const rwk = wkPP - 12; // weeks into return
+  if(rwk < 2)  return 'Weeks 12-13: 5 × (1 min jog / 4 min walk)';
+  if(rwk < 4)  return 'Weeks 14-15: 6 × (2 min jog / 3 min walk)';
+  if(rwk < 6)  return 'Weeks 16-17: 5 × (3 min jog / 2 min walk)';
+  if(rwk < 8)  return 'Weeks 18-19: 4 × (5 min jog / 2 min walk)';
+  if(rwk < 10) return 'Weeks 20-21: 3 × (10 min jog / 2 min walk)';
+  return 'Week 22+: Continuous run, build slowly';
+}
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+let currentView = 'today';
+let currentDate = today();
+
+function render(){
+  const root = document.getElementById('view-root');
+  const info = computePhase(currentDate);
+  const sessions = getDaySessions(currentDate);
+  const energyRank = { rest:0, amber:1, green:2 };
+  const energy = sessions.reduce((max,s) => (energyRank[s.energy] > energyRank[max] ? s.energy : max), 'rest');
+  applyTheme(info, energy);
+
+  if(currentView === 'today')    root.innerHTML = renderToday(info, sessions);
+  else if(currentView === 'history') root.innerHTML = renderHistory();
+  else if(currentView === 'screen')  root.innerHTML = renderScreen(info);
+  else if(currentView === 'settings') root.innerHTML = renderSettings();
+
+  attachHandlers();
+  attachNav();
+}
+
+/* ---------- Today view ---------- */
+function renderToday(info, sessions){
+  const e = State.entry(currentDate);
+  const p = State.data.profile;
+
+  let phaseLabel = info.label;
+  let weekLine = '';
+  if(p.birthDate){
+    const daysPP = info.daysPP;
+    weekLine = `${Math.floor(daysPP/7)}w ${daysPP%7}d postpartum`;
+  } else {
+    const dToDue = daysBetween(currentDate, p.dueDate);
+    const wkNow = info.weeks;
+    weekLine = `Week ${wkNow.toFixed(1)} pregnant · ${dToDue >= 0 ? dToDue+' days to due' : Math.abs(dToDue)+' days overdue'}`;
+  }
+
+  let html = `
+    <div class="hdr">
+      <div class="hdr-l">
+        <h1>${p.name}</h1>
+        <div class="sub">${weekLine}</div>
+        <div style="margin-top:6px"><span class="badge">${phaseLabel}</span></div>
+      </div>
+      <button class="warn-btn" data-act="warn">⚠ Warning signs</button>
+    </div>
+  `;
+
+  // Date stepper
+  html += `
+    <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px">
+      <button class="ghost" style="width:auto; padding:8px 14px" data-act="prev-day">‹</button>
+      <div style="text-align:center"><div style="font-weight:600">${fmtDate(currentDate)}</div><div class="muted small">${currentDate}</div></div>
+      <button class="ghost" style="width:auto; padding:8px 14px" data-act="next-day">›</button>
+    </div>
+  `;
+
+  // Self-screen reminder
+  const screenPrompt = dueScreenPrompt(info);
+  if(screenPrompt){
+    html += `<div class="flag"><b>Self-screen due:</b> ${screenPrompt} · <a href="#" data-act="goto-screen">Open self-screen →</a></div>`;
+  }
+
+  // Phase-specific info banner
+  if(info.phase === 'P3B-hold'){
+    html += `<div class="flag"><b>Holding pattern:</b> You're at week 6 postpartum — book the GP 6-week check, then mark it cleared in Settings to unlock Block C.</div>`;
+  }
+  if(info.phase === 'P3C-hold'){
+    html += `<div class="flag"><b>Holding pattern:</b> Week 12 reached. Complete the load-test self-screen and mark passed in Settings to unlock Block D (running + CrossFit).</div>`;
+  }
+  if(info.phase === 'P3D'){
+    html += `<div class="info"><b>Run protocol this week:</b> ${runProtocolText(info.daysPP)}<br><b>CrossFit gate:</b> No double-unders, box jumps, or heavy O-lifts before 16 weeks postpartum.</div>`;
+  }
+  if(info.phase === 'P2'){
+    html += `<div class="info">Taper phase. Listen to fatigue — auto-rest if sleep &lt;6h or fatigue ≥4/5.</div>`;
+  }
+
+  // Sessions
+  sessions.forEach((s, sIdx) => {
+    html += `<div class="card session">
+      <div class="card-hdr"><h2>${s.title}</h2><span class="pill ${pillClass(s.energy)}">${s.tag}</span></div>`;
+    if(s.note) html += `<div class="muted small" style="margin-bottom:6px">${s.note}</div>`;
+    s.ex.forEach(([exid, name, detail], i) => {
+      const key = sessionKey(s, sIdx, exid);
+      const done = !!e.done[key];
+      html += `<div class="exr ${done?'done':''}">
+        <label>
+          <input type="checkbox" data-act="toggle-ex" data-key="${key}" ${done?'checked':''}>
+          <span><span class="ex-name">${name}</span><span class="ex-detail">${detail}</span></span>
+        </label>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  // Quick log
+  html += `<div class="card">
+    <div class="card-hdr"><h2>Quick log</h2></div>
+    ${p.birthDate ? '' : `
+    <div class="log-row">
+      <label>Weight (kg)</label>
+      <input type="number" inputmode="decimal" step="0.1" data-act="log" data-field="weight" value="${e.weight ?? ''}">
+    </div>`}
+    <div class="log-row full">
+      <label>Today's RPE (1-10)</label>
+      <div class="tog">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="${e.rpe===n?'on':''}" data-act="set" data-field="rpe" data-val="${n}">${n}</button>`).join('')}</div>
+    </div>
+    <div class="log-row full">
+      <label>Fatigue (1-5)</label>
+      <div class="tog">${[1,2,3,4,5].map(n=>`<button class="${e.fatigue===n?'on':''}" data-act="set" data-field="fatigue" data-val="${n}">${n}</button>`).join('')}</div>
+    </div>
+    <div class="log-row">
+      <label>Sleep (hrs)</label>
+      <input type="number" inputmode="decimal" step="0.5" data-act="log" data-field="sleep" value="${e.sleep ?? ''}">
+    </div>
+    <div class="log-row">
+      <label>Hydration (cups, 250 ml)</label>
+      <input type="number" inputmode="numeric" step="1" data-act="log" data-field="hydration" value="${e.hydration ?? ''}">
+    </div>
+  </div>`;
+
+  // Symptoms — context aware
+  html += `<div class="card">
+    <div class="card-hdr"><h2>Symptoms</h2></div>`;
+  if(!p.birthDate){
+    // Prenatal symptoms
+    html += `
+      <div class="chk-row"><input type="checkbox" data-act="sym" data-field="pelvicPain" ${e.symptoms.pelvicPain?'checked':''}><label>Pelvic girdle / SI pain</label></div>
+      <div class="chk-row"><input type="checkbox" data-act="sym" data-field="backPain" ${e.symptoms.backPain?'checked':''}><label>Back pain</label></div>
+      <div class="chk-row"><input type="checkbox" data-act="sym" data-field="swelling" ${e.symptoms.swelling?'checked':''}><label>Swelling (feet/hands/face)</label></div>
+      <div class="chk-row"><input type="checkbox" data-act="sym" data-field="headache" ${e.symptoms.headache?'checked':''}><label>Headache</label></div>
+      <div class="log-row">
+        <label>Braxton Hicks count today</label>
+        <input type="number" inputmode="numeric" step="1" min="0" data-act="log-sym" data-field="braxtonHicks" value="${e.symptoms.braxtonHicks ?? 0}">
+      </div>
+      <div class="log-row full">
+        <label>Fetal movement felt normal?</label>
+        <div class="tog">
+          <button class="${e.symptoms.fetalMovementOK===true?'on':''}" data-act="sym-set" data-field="fetalMovementOK" data-val="true">Yes</button>
+          <button class="${e.symptoms.fetalMovementOK===false?'on':''}" data-act="sym-set" data-field="fetalMovementOK" data-val="false">Reduced</button>
+        </div>
+      </div>`;
+  } else {
+    // Postpartum symptoms
+    html += `
+      <div class="log-row full">
+        <label>Bleeding (lochia)</label>
+        <div class="tog">
+          ${['none','spotting','light','moderate','heavy'].map(v=>`<button class="${e.symptoms.bleeding===v?'on':''}" data-act="sym-set" data-field="bleeding" data-val="${v}">${v}</button>`).join('')}
+        </div>
+      </div>
+      <div class="chk-row"><input type="checkbox" data-act="sym" data-field="leakage" ${e.symptoms.leakage?'checked':''}><label>Any urinary leakage today</label></div>
+      <div class="chk-row"><input type="checkbox" data-act="sym" data-field="heaviness" ${e.symptoms.heaviness?'checked':''}><label>Pelvic / vaginal heaviness or dragging</label></div>
+      <div class="chk-row"><input type="checkbox" data-act="sym" data-field="urgency" ${e.symptoms.urgency?'checked':''}><label>Sudden bladder urgency</label></div>
+      <div class="chk-row"><input type="checkbox" data-act="sym" data-field="pelvicPain" ${e.symptoms.pelvicPain?'checked':''}><label>Pelvic / perineal pain</label></div>
+      <div class="log-row full">
+        <label>Mood</label>
+        <div class="tog">
+          ${['good','ok','low','very low'].map(v=>`<button class="${e.symptoms.mood===v?'on':''}" data-act="sym-set" data-field="mood" data-val="${v}">${v}</button>`).join('')}
+        </div>
+      </div>`;
+  }
+  html += `
+    <div class="log-row full">
+      <label>Notes</label>
+      <textarea data-act="log" data-field="notes" placeholder="Anything to remember...">${e.notes || ''}</textarea>
+    </div>
+  </div>`;
+
+  // Mark day complete
+  html += `<button class="primary ${e.dayComplete?'done':''}" data-act="toggle-day">${e.dayComplete?'✓ Day complete':'Mark day complete'}</button>`;
+
+  return html;
+}
+
+function pillClass(energy){
+  if(energy==='rest') return 'red';
+  if(energy==='amber') return 'amber';
+  return 'ok';
+}
+
+function sessionKey(s, sIdx, exid){
+  return `${s.title.replace(/\s+/g,'_')}__${exid}`;
+}
+
+function dueScreenPrompt(info){
+  if(info.phase !== 'P3B' && info.phase !== 'P3B-hold' && info.phase !== 'P3C-hold') return null;
+  const daysPP = info.daysPP;
+  const screens = State.data.drScreens;
+  const pfs = State.data.pfScreens;
+  if(daysPP >= 28 && daysPP < 35 && screens.length === 0) return 'Week 4 — diastasis + pelvic floor self-screen';
+  if(daysPP >= 42 && daysPP < 50 && screens.length < 2) return 'Week 6 — repeat diastasis + pelvic floor self-screen';
+  if(daysPP >= 84 && State.data.loadTests.length === 0) return 'Week 12 — Goom & Donnelly load test';
+  return null;
+}
+
+/* ---------- History view ---------- */
+function renderHistory(){
+  const log = State.data.log;
+  const dates = Object.keys(log).sort().reverse();
+  const p = State.data.profile;
+
+  let html = `<div class="hdr"><div class="hdr-l"><h1>History</h1><div class="sub">${dates.length} days logged</div></div></div>`;
+
+  // Adherence — last 7 / 28 days
+  const last7 = adherence(7);
+  const last28 = adherence(28);
+  html += `<div class="card">
+    <div class="card-hdr"><h2>Adherence</h2></div>
+    <div class="row2">
+      <div><div class="muted small">Last 7 days</div><div style="font-size:24px; font-weight:600; color:var(--accent)">${last7}%</div></div>
+      <div><div class="muted small">Last 28 days</div><div style="font-size:24px; font-weight:600; color:var(--accent)">${last28}%</div></div>
+    </div>
+  </div>`;
+
+  // Weight chart (prenatal only)
+  if(!p.birthDate){
+    const wts = dates.filter(d => log[d].weight != null).reverse().map(d => ({d, w: log[d].weight}));
+    if(wts.length >= 2){
+      html += `<div class="card"><div class="card-hdr"><h2>Weight</h2></div>${weightChart(wts)}</div>`;
+    }
+  }
+
+  // Day list
+  html += `<div class="card"><div class="card-hdr"><h2>Days</h2></div>`;
+  if(dates.length === 0){
+    html += `<div class="muted">Nothing logged yet.</div>`;
+  } else {
+    dates.slice(0,60).forEach(d => {
+      const e = log[d];
+      const sessions = getDaySessions(d);
+      const totalEx = sessions.reduce((a,s)=>a+s.ex.length, 0);
+      const doneEx = Object.values(e.done || {}).filter(Boolean).length;
+      const pct = totalEx === 0 ? 0 : Math.round((doneEx/totalEx)*100);
+      html += `<div class="hist-day" data-act="jump" data-date="${d}">
+        <div class="d-hdr"><div><b>${fmtShort(d)}</b> ${e.dayComplete?'<span class="pill ok">✓</span>':''}</div>
+          <div class="muted small">${doneEx}/${totalEx}</div></div>
+        <div class="adh-bar"><div style="width:${pct}%"></div></div>
+        <div class="d-meta">${sessions.map(s=>s.title).join(' · ')}</div>
+      </div>`;
+    });
+  }
+  html += `</div>`;
+  return html;
+}
+
+function adherence(days){
+  const out = []; const today_ = today();
+  for(let i=0;i<days;i++){
+    const d = addDays(today_, -i);
+    const sessions = getDaySessions(d);
+    const totalEx = sessions.reduce((a,s)=>a+s.ex.length, 0);
+    if(totalEx === 0) continue;
+    const e = State.data.log[d];
+    const doneEx = e ? Object.values(e.done || {}).filter(Boolean).length : 0;
+    out.push((doneEx/totalEx)*100);
+  }
+  if(out.length === 0) return 0;
+  return Math.round(out.reduce((a,b)=>a+b,0)/out.length);
+}
+
+function weightChart(pts){
+  // Simple inline SVG line chart
+  const w = 320, h = 120, pad = 24;
+  const ws = pts.map(p=>p.w);
+  const min = Math.min(...ws) - 0.5, max = Math.max(...ws) + 0.5;
+  const xs = pts.map((p,i)=> pad + (w-2*pad) * (i/(pts.length-1 || 1)));
+  const ys = pts.map(p => h - pad - (h-2*pad) * ((p.w - min)/(max-min || 1)));
+  const path = pts.map((p,i)=> (i===0?'M':'L') + xs[i].toFixed(1) + ',' + ys[i].toFixed(1)).join(' ');
+  const dots = pts.map((p,i)=>`<circle cx="${xs[i].toFixed(1)}" cy="${ys[i].toFixed(1)}" r="3" fill="var(--accent)"/>`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block">
+    <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+    ${dots}
+    <text x="${pad}" y="14" font-size="10" fill="var(--muted)">${max.toFixed(1)} kg</text>
+    <text x="${pad}" y="${h-6}" font-size="10" fill="var(--muted)">${min.toFixed(1)} kg</text>
+  </svg>`;
+}
+
+/* ---------- Self-screen view ---------- */
+function renderScreen(info){
+  let html = `<div class="hdr"><div class="hdr-l"><h1>Self-screen</h1><div class="sub">Diastasis · Pelvic floor · Load tests</div></div></div>`;
+
+  html += `<div class="info">These are screening tools — not diagnostic. If anything trips a flag, hold progression and book a private pelvic health physio (Mummy MOT) or contact your GP.</div>`;
+
+  // Diastasis recti self-screen
+  html += `<div class="card">
+    <div class="card-hdr"><h2>Diastasis recti — 2-finger test</h2></div>
+    <p class="small"><b>How:</b> Lie on back, knees bent, feet flat. Place two fingers horizontally just above the navel. Lift head and shoulders slightly off the floor. Feel for the gap between the rectus muscles.</p>
+    <p class="small"><b>Watch for:</b> Coning or doming up the midline = sign of intra-abdominal pressure mismanagement → stop the movement that causes it.</p>
+    <div class="log-row full">
+      <label>Gap size</label>
+      <div class="tog" id="dr-gap">
+        <button data-val="closed">Closed / 1 finger</button>
+        <button data-val="2-finger">2 fingers</button>
+        <button data-val=">2-finger">&gt;2 fingers</button>
+      </div>
+    </div>
+    <div class="chk-row"><input type="checkbox" id="dr-coning"><label>I saw coning / doming during the test</label></div>
+    <div class="log-row full">
+      <label>Notes</label>
+      <textarea id="dr-notes" placeholder="Anything to flag..."></textarea>
+    </div>
+    <button class="primary" data-act="save-dr">Save diastasis screen</button>
+  </div>`;
+
+  // Pelvic floor symptom questionnaire
+  html += `<div class="card">
+    <div class="card-hdr"><h2>Pelvic floor symptom check</h2></div>
+    <div class="chk-row"><input type="checkbox" id="pf-leak"><label>Leakage with coughing, sneezing, jumping, or lifting</label></div>
+    <div class="chk-row"><input type="checkbox" id="pf-heavy"><label>Heaviness, dragging, or bulging in the pelvis</label></div>
+    <div class="chk-row"><input type="checkbox" id="pf-urge"><label>Sudden urgency or difficulty making it to the toilet</label></div>
+    <div class="chk-row"><input type="checkbox" id="pf-pain"><label>Pain with sex / inserting a tampon</label></div>
+    <div class="chk-row"><input type="checkbox" id="pf-back"><label>Persistent low back or pelvic pain</label></div>
+    <div class="log-row full">
+      <label>Notes</label>
+      <textarea id="pf-notes"></textarea>
+    </div>
+    <button class="primary" data-act="save-pf">Save pelvic floor screen</button>
+  </div>`;
+
+  // Load test (Goom & Donnelly) — for week 12+
+  if(info.phase === 'P3C' || info.phase === 'P3C-hold' || info.phase === 'P3D'){
+    html += `<div class="card">
+      <div class="card-hdr"><h2>Goom &amp; Donnelly Load Tests</h2></div>
+      <p class="small">Pass ALL with <b>no leakage, no heaviness, no pain</b>. If any test fails, hold the next stage and seek physio review.</p>
+      <div class="chk-row"><input type="checkbox" id="lt-balance"><label>Single-leg standing balance — 10 s each side</label></div>
+      <div class="chk-row"><input type="checkbox" id="lt-sls"><label>Single-leg squat — 10 reps each side</label></div>
+      <div class="chk-row"><input type="checkbox" id="lt-jog"><label>Jog on the spot — 1 minute</label></div>
+      <div class="chk-row"><input type="checkbox" id="lt-bound"><label>Forward bounds — 10 reps</label></div>
+      <div class="chk-row"><input type="checkbox" id="lt-hop"><label>Single-leg hop in place — 10 reps each</label></div>
+      <div class="chk-row"><input type="checkbox" id="lt-run"><label>Running-man — 10 reps each side</label></div>
+      <div class="log-row full">
+        <label>Notes</label>
+        <textarea id="lt-notes"></textarea>
+      </div>
+      <button class="primary" data-act="save-lt">Save load test</button>
+    </div>`;
+  }
+
+  // History of screens
+  if(State.data.drScreens.length || State.data.pfScreens.length || State.data.loadTests.length){
+    html += `<div class="card"><div class="card-hdr"><h2>Past screens</h2></div>`;
+    State.data.drScreens.slice().reverse().forEach(s => {
+      html += `<div class="hist-day"><div class="d-hdr"><b>DR · ${fmtShort(s.date)}</b><span class="pill ${s.gap==='>2-finger'||s.coning?'red':'ok'}">${s.gap}${s.coning?' · coning':''}</span></div>${s.notes?`<div class="d-meta">${s.notes}</div>`:''}</div>`;
+    });
+    State.data.pfScreens.slice().reverse().forEach(s => {
+      const flags = ['leak','heavy','urge','pain','back'].filter(k=>s[k]);
+      html += `<div class="hist-day"><div class="d-hdr"><b>PF · ${fmtShort(s.date)}</b><span class="pill ${flags.length?'red':'ok'}">${flags.length?flags.join(', '):'all clear'}</span></div>${s.notes?`<div class="d-meta">${s.notes}</div>`:''}</div>`;
+    });
+    State.data.loadTests.slice().reverse().forEach(s => {
+      html += `<div class="hist-day"><div class="d-hdr"><b>Load · ${fmtShort(s.date)}</b><span class="pill ${s.allPassed?'ok':'red'}">${s.allPassed?'all passed':'not all passed'}</span></div>${s.notes?`<div class="d-meta">${s.notes}</div>`:''}</div>`;
+    });
+    html += `</div>`;
+  }
+
+  return html;
+}
+
+/* ---------- Settings view ---------- */
+function renderSettings(){
+  const p = State.data.profile;
+  let html = `<div class="hdr"><div class="hdr-l"><h1>Settings</h1><div class="sub">Profile · data · sources</div></div></div>`;
+
+  html += `<div class="card">
+    <div class="card-hdr"><h2>Profile</h2></div>
+    <div class="log-row full"><label>Name</label><input type="text" data-act="prof" data-field="name" value="${p.name}"></div>
+    <div class="log-row full"><label>Due date</label><input type="date" data-act="prof" data-field="dueDate" value="${p.dueDate}"></div>
+    <div class="log-row full"><label>Birth date <span class="muted small">(set when baby arrives)</span></label><input type="date" data-act="prof" data-field="birthDate" value="${p.birthDate || ''}"></div>
+    ${p.birthDate ? `
+    <div class="log-row full"><label>GP 6-week clearance date <span class="muted small">(unlocks Block C)</span></label><input type="date" data-act="prof" data-field="gpClearedDate" value="${p.gpClearedDate || ''}"></div>
+    <div class="log-row full"><label>Load test passed date <span class="muted small">(unlocks Block D — running/CF)</span></label><input type="date" data-act="prof" data-field="loadTestPassedDate" value="${p.loadTestPassedDate || ''}"></div>
+    ` : ''}
+    <div class="chk-row"><input type="checkbox" data-act="prof" data-field="breastfeeding" ${p.breastfeeding?'checked':''}><label>Breastfeeding (extra hydration reminders)</label></div>
+  </div>`;
+
+  if(!p.birthDate){
+    html += `<div class="card">
+      <div class="card-hdr"><h2>Baby has arrived?</h2></div>
+      <p class="small muted">Tap this when baby is born. Sets today as Day 0 of postpartum recovery — switches the app into Phase 3.</p>
+      <button class="primary" data-act="baby-arrived">Baby is here — start postpartum recovery</button>
+    </div>`;
+  }
+
+  html += `<div class="card">
+    <div class="card-hdr"><h2>Data</h2></div>
+    <button class="secondary" data-act="export" style="margin-bottom:8px">Export data (JSON)</button>
+    <button class="secondary" data-act="import" style="margin-bottom:8px">Import data (JSON)</button>
+    <button class="ghost" data-act="reset">Reset all data</button>
+  </div>`;
+
+  html += `<div class="card">
+    <div class="card-hdr"><h2>Sources &amp; evidence base</h2></div>
+    <div class="src">
+      <ul>
+        <li>ACOG Committee Opinion 804 (2020) — <i>Physical Activity and Exercise During Pregnancy and the Postpartum Period</i></li>
+        <li>RCOG / Sport &amp; Exercise Medicine UK — Recommendations on physical activity throughout pregnancy</li>
+        <li>Goom T, Donnelly G &amp; Brockwell E (2019) — <i>Returning to running postnatal — guidelines for medical, health and fitness professionals</i></li>
+        <li>Bø K et al. — Pelvic floor muscle training and pregnancy / postpartum</li>
+      </ul>
+      <p><b>Disclaimer:</b> This app is not medical advice. Always defer to your midwife, GP, or pelvic health physio.</p>
+    </div>
+  </div>`;
+
+  return html;
+}
+
+/* =====================================================================
+   HANDLERS
+   ===================================================================== */
+function attachHandlers(){
+  document.querySelectorAll('[data-act]').forEach(el => {
+    el.onclick = handleAction;
+    if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.onchange = handleAction;
+    if(el.tagName === 'TEXTAREA') el.onblur = handleAction;
+  });
+}
+
+function handleAction(ev){
+  const el = ev.currentTarget;
+  const act = el.dataset.act;
+  const e = State.entry(currentDate);
+
+  switch(act){
+    case 'prev-day': currentDate = addDays(currentDate, -1); render(); break;
+    case 'next-day': currentDate = addDays(currentDate, 1); render(); break;
+    case 'toggle-ex': {
+      const key = el.dataset.key;
+      e.done[key] = el.checked;
+      State.save();
+      // re-render just for line-through visual
+      render();
+      break;
+    }
+    case 'toggle-day':
+      e.dayComplete = !e.dayComplete;
+      State.save(); render(); break;
+    case 'log': {
+      const f = el.dataset.field;
+      let v = el.value;
+      if(el.type === 'number') v = v === '' ? null : parseFloat(v);
+      e[f] = v;
+      State.save();
+      if(f !== 'notes') render();
+      break;
+    }
+    case 'set': {
+      const f = el.dataset.field;
+      const v = parseFloat(el.dataset.val);
+      e[f] = (e[f] === v) ? null : v;
+      State.save(); render(); break;
+    }
+    case 'sym': {
+      const f = el.dataset.field;
+      e.symptoms[f] = el.checked;
+      State.save(); break;
+    }
+    case 'sym-set': {
+      const f = el.dataset.field;
+      let v = el.dataset.val;
+      if(v === 'true') v = true; else if(v === 'false') v = false;
+      e.symptoms[f] = (e.symptoms[f] === v) ? null : v;
+      State.save(); render(); break;
+    }
+    case 'log-sym': {
+      const f = el.dataset.field;
+      let v = el.value === '' ? 0 : parseInt(el.value, 10);
+      e.symptoms[f] = v;
+      State.save(); break;
+    }
+    case 'warn': openWarningModal(); break;
+    case 'goto-screen': currentView = 'screen'; render(); break;
+    case 'jump': currentDate = el.dataset.date; currentView = 'today'; render(); break;
+    case 'prof': handleProfile(el); break;
+    case 'baby-arrived':
+      if(confirm('Set today as Day 0 of postpartum recovery? This switches the app into Phase 3.')){
+        State.data.profile.birthDate = today();
+        State.save(); render();
+      }
+      break;
+    case 'export': exportData(); break;
+    case 'import': importData(); break;
+    case 'reset':
+      if(confirm('Reset ALL data? This cannot be undone (use Export first).')){
+        State.data = State.defaults();
+        State.save(); currentDate = today(); currentView = 'today'; render();
+      }
+      break;
+    case 'save-dr': saveDrScreen(); break;
+    case 'save-pf': savePfScreen(); break;
+    case 'save-lt': saveLoadTest(); break;
+  }
+}
+
+function handleProfile(el){
+  const f = el.dataset.field;
+  let v = el.type === 'checkbox' ? el.checked : el.value;
+  if(v === '' && el.type === 'date') v = null;
+  State.data.profile[f] = v;
+  State.save();
+  render();
+}
+
+function saveDrScreen(){
+  const gapEl = document.querySelector('#dr-gap .on');
+  const gap = gapEl ? gapEl.dataset.val : null;
+  if(!gap){ alert('Please select a gap size.'); return; }
+  const coning = document.getElementById('dr-coning').checked;
+  const notes = document.getElementById('dr-notes').value;
+  State.data.drScreens.push({ date: today(), gap, coning, notes });
+  State.save();
+  alert((gap==='>2-finger' || coning)
+    ? 'Saved. Gap >2 fingers or coning seen — recommend booking a private pelvic health physio before progressing.'
+    : 'Saved.');
+  render();
+}
+function savePfScreen(){
+  const data = {
+    date: today(),
+    leak: document.getElementById('pf-leak').checked,
+    heavy: document.getElementById('pf-heavy').checked,
+    urge: document.getElementById('pf-urge').checked,
+    pain: document.getElementById('pf-pain').checked,
+    back: document.getElementById('pf-back').checked,
+    notes: document.getElementById('pf-notes').value
+  };
+  State.data.pfScreens.push(data);
+  State.save();
+  const flags = ['leak','heavy','urge','pain','back'].filter(k=>data[k]);
+  alert(flags.length
+    ? 'Saved. Symptoms flagged — hold progression, book a pelvic health physio review.'
+    : 'Saved. All clear.');
+  render();
+}
+function saveLoadTest(){
+  const tests = ['balance','sls','jog','bound','hop','run'].map(id => document.getElementById('lt-'+id).checked);
+  const allPassed = tests.every(Boolean);
+  State.data.loadTests.push({
+    date: today(),
+    balance: tests[0], sls: tests[1], jog: tests[2], bounds: tests[3], hops: tests[4], runMan: tests[5],
+    allPassed,
+    notes: document.getElementById('lt-notes').value
+  });
+  if(allPassed && !State.data.profile.loadTestPassedDate){
+    if(confirm('All load tests passed — mark as cleared in your profile? This unlocks Block D (run + CrossFit return).')){
+      State.data.profile.loadTestPassedDate = today();
+    }
+  }
+  State.save();
+  render();
+}
+
+/* Click handler for the DR gap toggle group (single select) */
+document.addEventListener('click', (ev) => {
+  const btn = ev.target.closest('#dr-gap button');
+  if(btn){
+    btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+  }
+});
+
+/* ---------- Nav ---------- */
+function attachNav(){
+  document.querySelectorAll('nav.bot button').forEach(b => {
+    b.onclick = () => { currentView = b.dataset.view; render(); };
+    b.classList.toggle('on', b.dataset.view === currentView);
+  });
+}
+
+/* ---------- Warning signs modal ---------- */
+function openWarningModal(){
+  const p = State.data.profile;
+  const isPP = !!p.birthDate;
+  const m = document.getElementById('modal');
+  m.innerHTML = `
+    <button class="close" onclick="closeModal()">✕</button>
+    <h2>⚠ Stop & seek care</h2>
+    ${isPP ? `
+      <p class="small"><b>Postpartum red flags — contact GP / midwife / 111:</b></p>
+      <ul class="small">
+        <li>Heavy bleeding returning after slowing, or large clots</li>
+        <li>Fever &gt; 38°C, foul-smelling discharge</li>
+        <li>Severe headache, blurred vision, swelling in face/hands (post-eclampsia risk to 6 weeks)</li>
+        <li>Chest pain, breathlessness, calf pain or swelling (clot risk)</li>
+        <li>Perineal heaviness, bulging, or bowel/bladder symptoms</li>
+        <li>Mood: thoughts of harming yourself or baby → contact GP / Samaritans 116 123 today</li>
+      </ul>
+    ` : `
+      <p class="small"><b>ACOG warning signs — stop exercise and contact midwife:</b></p>
+      <ul class="small">
+        <li>Vaginal bleeding</li>
+        <li>Amniotic fluid leak</li>
+        <li>Regular painful contractions</li>
+        <li>Dyspnoea before exertion</li>
+        <li>Dizziness, headache, chest pain</li>
+        <li>Calf pain or swelling (DVT risk)</li>
+        <li>Decreased fetal movement</li>
+        <li>Muscle weakness affecting balance</li>
+      </ul>
+    `}
+    <p class="small muted">UK: Midwife/labour ward direct line · 111 for non-emergency · 999 / A&amp;E if severe.</p>
+    <button class="primary" onclick="closeModal()">Close</button>
+  `;
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeModal(){ document.getElementById('modal-bg').classList.remove('open'); }
+document.getElementById('modal-bg').addEventListener('click', (ev) => {
+  if(ev.target.id === 'modal-bg') closeModal();
+});
+
+/* ---------- Export / Import ---------- */
+function exportData(){
+  const blob = new Blob([JSON.stringify(State.data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `dani-fitness-${today()}.json`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+function importData(){
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = 'application/json';
+  input.onchange = () => {
+    const f = input.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try{
+        const d = JSON.parse(r.result);
+        if(!confirm('Replace current data with imported file? Export first if unsure.')) return;
+        State.data = d; State.migrate(); State.save(); render();
+        alert('Imported.');
+      } catch(e){ alert('Invalid JSON: '+e.message); }
+    };
+    r.readAsText(f);
+  };
+  input.click();
+}
+
+/* ---------- Boot ---------- */
+State.load();
+render();
+</script>
+</body>
+</html>
